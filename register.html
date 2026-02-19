@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register | Carbon Credit Platform</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="form-box">
+    <h2>🌱 Create Account</h2>
+
+    <form id="registerForm">
+
+        <label>Full Name</label>
+        <input type="text" id="name" placeholder="Enter your full name" required>
+
+        <label>Email</label>
+        <input type="email" id="email" placeholder="Enter your email" required>
+
+        <label>Password</label>
+        <div class="password-box">
+            <input type="password" id="password" placeholder="Create password" required>
+            <span onclick="togglePassword('password')">👁</span>
+        </div>
+
+        <label>Confirm Password</label>
+        <div class="password-box">
+            <input type="password" id="confirmPassword" placeholder="Confirm password" required>
+            <span onclick="togglePassword('confirmPassword')">👁</span>
+        </div>
+
+        <label>Select Role</label>
+        <select id="role" required>
+            <option value="">-- Select Role --</option>
+            <option value="buyer">Buyer</option>
+            <option value="seller">Seller</option>
+        </select>
+
+        <button type="submit">Register</button>
+
+        <p id="message" style="margin-top:10px; font-weight:bold;"></p>
+
+    </form>
+
+    <p style="margin-top:15px;">
+        Already have an account?
+        <a href="login.html" style="color:#2e7d32; font-weight:bold;">
+            Login Here
+        </a>
+    </p>
+</div>
+
+<script src="js/register.js">
+    document.getElementById("registerForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let password = document.getElementById("password").value;
+    let confirmPassword = document.getElementById("confirmPassword").value;
+    let role = document.getElementById("role").value;
+    let message = document.getElementById("message");
+
+    if (password.length < 6) {
+        message.style.color = "red";
+        message.innerText = "Password must be at least 6 characters!";
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        message.style.color = "red";
+        message.innerText = "Passwords do not match!";
+        return;
+    }
+
+    message.style.color = "green";
+    message.innerText = "Registration Successful!";
+
+    // Demo Role Redirect
+    setTimeout(() => {
+        if (role === "buyer") {
+            window.location.href = "buyer/buyer-dashboard.html";
+        } else if (role === "seller") {
+            window.location.href = "seller/seller-dashboard.html";
+        }
+    }, 1500);
+});
+
+function togglePassword(id) {
+    let field = document.getElementById(id);
+    field.type = field.type === "password" ? "text" : "password";
+}
+
+</script>
+</body>
+</html>

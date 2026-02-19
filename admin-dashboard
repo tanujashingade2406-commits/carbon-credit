@@ -1,0 +1,7 @@
+<h2>Admin Dashboard</h2>
+
+<div class="dashboard">
+  <div>Total Users: 500</div>
+  <div>Pending Approvals: 20</div>
+  <div>Total Transactions: 1000</div>
+</div>
